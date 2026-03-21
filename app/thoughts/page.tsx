@@ -3,12 +3,11 @@ import { useEffect, useMemo, useState } from "react";
 import { PinataSDK, PinListItem } from "pinata-web3";
 import MarkdownFromIPFS from "../components/MarkdownFromIPFS";
 import AddThoughtDialog from "../components/AddThoughtDialog";
-import { useAccount } from "wagmi";
 
 export default function Thoughts() {
   const [files, setFiles] = useState<PinListItem[]>([]);
   const [open, setOpen] = useState(false);
-  const { isConnected } = useAccount();
+  const isConnected = false;
   const pinataJwt = process.env.NEXT_PUBLIC_PINATA_JWT;
   const pinataGateway = process.env.NEXT_PUBLIC_GATEWAY_URL;
 

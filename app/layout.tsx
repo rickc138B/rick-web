@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Link from "next/link";
 import "./globals.css";
 import RainbowkitWrapper from "./wrappers/RainbowkitWrapper";
 import ConnectWallet from "./components/ConnectWallet";
-import Head from "next/head";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -17,8 +17,11 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "LAB C138-B",
-  description: "LAB C138-B",
+  title: "C138-B Laboratory",
+  description: "Projects, notes, experiments, and transmissions from the lab.",
+  icons: {
+    icon: "/rick.ico",
+  },
 };
 
 export default function RootLayout({
@@ -26,27 +29,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const backgroundStyle = {
-    backgroundImage: `url(/C138-B%20LAB3.png)`,
-    backgroundSize: "cover",
-    backgroundPosition: "right",
-  };
   return (
     <html lang="en">
-      <Head>
-        <link rel="icon" href="/rick.ico" />
-      </Head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <RainbowkitWrapper>
-          <div
-            className="h-screen overflow-hidden relative"
-            style={backgroundStyle}
-          >
-            <div className="bg-black p-4 text-white z-20 relative">
-              <ConnectWallet />
-            </div>
+          <div className="relative min-h-screen bg-[#07090c] text-white">
+            <header className="sticky top-0 z-40 border-b border-white/10 bg-black/45 backdrop-blur-md">
+              <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 md:px-10">
+                <ConnectWallet />
+                <nav className="hidden items-center gap-5 text-sm text-white/70 md:flex">
+                  <Link href="/work" className="transition hover:text-white">Work</Link>
+                  <Link href="/lab-notes" className="transition hover:text-white">Lab Notes</Link>
+                  <Link href="/thoughts" className="transition hover:text-white">Thoughts</Link>
+                  <Link href="/about" className="transition hover:text-white">About</Link>
+                </nav>
+              </div>
+            </header>
             {children}
           </div>
         </RainbowkitWrapper>
