@@ -36,8 +36,8 @@ export default function RootLayout({
       >
         <RainbowkitWrapper>
           <div className="relative min-h-screen bg-[#07090c] text-white">
-            <header className="sticky top-0 z-40 border-b border-white/10 bg-black/45 backdrop-blur-md">
-              <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 md:px-10">
+            <header className="sticky top-0 z-40 border-b border-white/10 bg-[#05070b]/55 backdrop-blur-xl supports-[backdrop-filter]:bg-[#05070b]/45">
+              <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 md:px-10">
                 <ConnectWallet />
                 <nav className="hidden items-center gap-5 text-sm text-white/70 md:flex">
                   <Link href="/work" className="transition hover:text-white">Work</Link>
