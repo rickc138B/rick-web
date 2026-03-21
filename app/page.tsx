@@ -42,6 +42,16 @@ const latest = [
   },
 ];
 
+const glassPanelClass =
+  "relative overflow-hidden rounded-[1.6rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03))] shadow-[0_22px_70px_rgba(0,0,0,0.24)] ring-1 ring-white/8 backdrop-blur-xl";
+
+const glassPanelOverlay = (
+  <>
+    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.02)_24%,transparent_60%,rgba(0,0,0,0.18))]" />
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),transparent)]" />
+  </>
+);
+
 export default function Home() {
   return (
     <main className="lab-home relative isolate min-h-screen overflow-x-hidden bg-[#06080b] text-white">
@@ -57,13 +67,13 @@ export default function Home() {
       <section className="relative mx-auto flex min-h-[calc(100vh-76px)] w-full max-w-7xl flex-col justify-center px-4 pb-12 pt-5 sm:px-6 sm:pb-14 sm:pt-7 md:px-10 xl:grid xl:grid-cols-[minmax(0,1.02fr)_minmax(22rem,0.98fr)] xl:items-center xl:gap-10 xl:pb-16 xl:pt-10">
         <div className="order-2 mt-8 xl:order-1 xl:mt-0 xl:pr-4">
           <div
-            className="mb-4 inline-flex rounded-full border border-white/15 bg-white/6 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-white/70 shadow-[0_0_30px_rgba(95,139,255,0.08)] backdrop-blur-md sm:text-xs sm:tracking-[0.28em]"
+            className="inline-flex rounded-full border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.15),rgba(255,255,255,0.05))] px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-white/70 shadow-[0_0_30px_rgba(95,139,255,0.08)] ring-1 ring-white/8 backdrop-blur-md sm:text-xs sm:tracking-[0.28em]"
             style={{ fontFamily: "sour_gummy, sans-serif" }}
           >
             C138-B Laboratory
           </div>
 
-          <h1 className="max-w-4xl text-[2.8rem] font-semibold leading-[0.92] tracking-tight text-white sm:text-5xl md:text-6xl xl:text-[4.8rem]">
+          <h1 className="max-w-4xl pt-4 text-[2.8rem] font-semibold leading-[0.92] tracking-tight text-white sm:text-5xl md:text-6xl xl:text-[4.8rem]">
             Projects, notes, experiments, and transmissions from the lab.
           </h1>
 
@@ -74,13 +84,13 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
             <Link
               href="/work"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-medium text-white shadow-[0_10px_35px_rgba(0,0,0,0.25)] transition hover:border-white/30 hover:bg-white/14"
+              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.05))] px-4 py-2.5 text-sm font-medium text-white shadow-[0_10px_35px_rgba(0,0,0,0.25)] ring-1 ring-white/8 backdrop-blur-md transition hover:border-white/30 hover:bg-white/14"
             >
               Enter the workbench
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center justify-center rounded-full border border-white/10 bg-black/15 px-4 py-2.5 text-sm text-white/82 backdrop-blur-sm transition hover:border-white/25 hover:bg-white/5 hover:text-white"
+              className="inline-flex items-center justify-center rounded-full border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] px-4 py-2.5 text-sm text-white/82 ring-1 ring-white/6 backdrop-blur-md transition hover:border-white/25 hover:bg-white/7 hover:text-white"
             >
               Read the briefing
             </Link>
@@ -91,13 +101,16 @@ export default function Home() {
               <Link
                 key={door.title}
                 href={door.href}
-                className="group rounded-[1.35rem] border border-white/12 bg-white/[0.045] p-4 shadow-[0_18px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.075] sm:p-5"
+                className={`${glassPanelClass} group p-4 sm:p-5`}
               >
-                <div className="mb-2.5 flex items-center justify-between sm:mb-3">
-                  <h2 className="text-lg font-semibold sm:text-xl">{door.title}</h2>
-                  <span className="text-sm text-white/45 transition group-hover:text-red-400">↗</span>
+                {glassPanelOverlay}
+                <div className="relative">
+                  <div className="mb-2.5 flex items-center justify-between sm:mb-3">
+                    <h2 className="text-lg font-semibold sm:text-xl">{door.title}</h2>
+                    <span className="text-sm text-white/45 transition group-hover:text-red-400">↗</span>
+                  </div>
+                  <p className="text-sm leading-6 text-white/70">{door.description}</p>
                 </div>
-                <p className="text-sm leading-6 text-white/70">{door.description}</p>
               </Link>
             ))}
           </div>
@@ -108,9 +121,7 @@ export default function Home() {
             <div className="pointer-events-none absolute -inset-x-5 -inset-y-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_35%_20%,rgba(107,168,255,0.18),transparent_32%),radial-gradient(circle_at_75%_76%,rgba(255,79,79,0.12),transparent_26%)] blur-2xl" />
             <div className="pointer-events-none absolute inset-x-[10%] bottom-[-2.25rem] h-20 rounded-[100%] bg-black/45 blur-2xl" />
 
-            <div
-              className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-[#0a0f15]/45 shadow-[0_30px_100px_rgba(0,0,0,0.45)] ring-1 ring-white/6 backdrop-blur-[2px]"
-            >
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(10,15,21,0.24))] shadow-[0_30px_100px_rgba(0,0,0,0.45)] ring-1 ring-white/8 backdrop-blur-md">
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent_18%,transparent_72%,rgba(0,0,0,0.18))]" />
               <div className="absolute left-0 right-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent)]" />
               <div className="absolute inset-y-0 left-0 w-16 bg-[linear-gradient(90deg,rgba(5,8,11,0.5),transparent)]" />
@@ -130,14 +141,14 @@ export default function Home() {
                     <span className="text-right">Martha / Lab Scene</span>
                   </div>
 
-                  <div className="flex flex-col gap-3 md:max-w-[20rem] md:gap-4">
-                    <div className="inline-flex w-fit rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[10px] uppercase tracking-[0.26em] text-white/60 backdrop-blur-sm sm:text-xs">
+                  <div className="flex flex-col gap-3 md:max-w-[22rem] md:gap-4">
+                    <div className="inline-flex w-fit rounded-full border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04))] px-3 py-1 text-[10px] uppercase tracking-[0.26em] text-white/60 ring-1 ring-white/8 backdrop-blur-md sm:text-xs">
                       Lab entrance
                     </div>
-                    <div className="max-w-[17rem] rounded-[1.35rem] border border-white/10 bg-black/32 p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md sm:max-w-[18rem] md:max-w-[19rem] md:p-4">
-                      <p className="text-[10px] uppercase tracking-[0.28em] text-white/45">Scene note</p>
-                      <p className="mt-2 text-sm leading-5 text-white/76 sm:text-[15px] sm:leading-6">
-                        Martha stays visible on mobile now — this pass keeps the atmosphere, but moves the commentary into a smaller bottom card instead of parking a big block over the image.
+                    <div className="w-fit max-w-[13.5rem] rounded-[1rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.13),rgba(255,255,255,0.03))] px-3 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.22)] ring-1 ring-white/8 backdrop-blur-md sm:max-w-[14.5rem] sm:px-3.5 sm:py-2.5 md:max-w-[15rem]">
+                      <p className="text-[9px] uppercase tracking-[0.24em] text-white/46">Scene note</p>
+                      <p className="mt-1.5 text-[11px] leading-[1.45] text-white/72 sm:text-xs sm:leading-5">
+                        Commentary tucked into a small glass tag so the image stays readable first.
                       </p>
                     </div>
                   </div>
@@ -149,39 +160,48 @@ export default function Home() {
       </section>
 
       <section className="relative mx-auto -mt-2 grid w-full max-w-7xl gap-4 px-4 pb-12 sm:px-6 sm:pb-14 md:px-10 xl:mt-[-3.5rem] xl:grid-cols-[0.92fr_1.08fr] xl:gap-6 xl:pb-20">
-        <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.045] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.24)] backdrop-blur-xl sm:rounded-[1.75rem] sm:p-7">
-          <p className="mb-3 text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-xs sm:tracking-[0.28em]">About the lab</p>
-          <h2 className="text-xl font-semibold sm:text-2xl">Not a portfolio. Not exactly a blog.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/72 sm:mt-4 sm:text-base sm:leading-7">
-            C138-B is a personal lab for building systems, logging experiments, storing notes, and publishing the occasional transmission. Some things here are finished. Some are unstable. That’s part of the point.
-          </p>
-          <Link
-            href="/about"
-            className="mt-5 inline-flex rounded-full border border-white/15 bg-black/15 px-4 py-2 text-sm text-white/80 transition hover:border-white/30 hover:bg-white/5 hover:text-white sm:mt-6"
-          >
-            Read the lab briefing
-          </Link>
+        <div className={`${glassPanelClass} sm:rounded-[1.75rem] p-5 sm:p-7`}>
+          {glassPanelOverlay}
+          <div className="relative">
+            <p className="mb-3 text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-xs sm:tracking-[0.28em]">About the lab</p>
+            <h2 className="text-xl font-semibold sm:text-2xl">Not a portfolio. Not exactly a blog.</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/72 sm:mt-4 sm:text-base sm:leading-7">
+              C138-B is a personal lab for building systems, logging experiments, storing notes, and publishing the occasional transmission. Some things here are finished. Some are unstable. That’s part of the point.
+            </p>
+            <Link
+              href="/about"
+              className="mt-5 inline-flex rounded-full border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.03))] px-4 py-2 text-sm text-white/80 ring-1 ring-white/8 backdrop-blur-md transition hover:border-white/30 hover:bg-white/8 hover:text-white sm:mt-6"
+            >
+              Read the lab briefing
+            </Link>
+          </div>
         </div>
 
-        <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.045] p-5 shadow-[0_22px_70px_rgba(0,0,0,0.24)] backdrop-blur-xl sm:rounded-[1.75rem] sm:p-7">
-          <div className="mb-4 flex items-center justify-between sm:mb-5">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-xs sm:tracking-[0.28em]">Latest from the lab</p>
-              <h2 className="mt-2 text-xl font-semibold sm:text-2xl">What’s live right now</h2>
+        <div className={`${glassPanelClass} sm:rounded-[1.75rem] p-5 sm:p-7`}>
+          {glassPanelOverlay}
+          <div className="relative">
+            <div className="mb-4 flex items-center justify-between sm:mb-5">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-xs sm:tracking-[0.28em]">Latest from the lab</p>
+                <h2 className="mt-2 text-xl font-semibold sm:text-2xl">What’s live right now</h2>
+              </div>
             </div>
-          </div>
-          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-            {latest.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="rounded-[1.35rem] border border-white/10 bg-black/22 p-4 backdrop-blur-md transition hover:border-white/25 hover:bg-black/32 sm:p-5"
-              >
-                <p className="text-[10px] uppercase tracking-[0.22em] text-white/40 sm:text-xs sm:tracking-[0.24em]">{item.label}</p>
-                <h3 className="mt-2.5 text-base font-medium sm:mt-3 sm:text-lg">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-6 text-white/65 sm:mt-3">{item.body}</p>
-              </Link>
-            ))}
+            <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
+              {latest.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`${glassPanelClass} rounded-[1.35rem] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.2)] sm:p-5`}
+                >
+                  {glassPanelOverlay}
+                  <div className="relative">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-white/40 sm:text-xs sm:tracking-[0.24em]">{item.label}</p>
+                    <h3 className="mt-2.5 text-base font-medium sm:mt-3 sm:text-lg">{item.title}</h3>
+                    <p className="mt-2.5 text-sm leading-6 text-white/65 sm:mt-3">{item.body}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
