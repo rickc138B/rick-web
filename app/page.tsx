@@ -45,10 +45,21 @@ const latest = [
 const glassPanelClass =
   "relative overflow-hidden rounded-[1.6rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03))] shadow-[0_22px_70px_rgba(0,0,0,0.24)] ring-1 ring-white/8 backdrop-blur-xl";
 
+const lowerSectionPanelClass =
+  "relative overflow-hidden rounded-[1.7rem] border border-[#86a9d4]/[0.18] bg-[linear-gradient(180deg,rgba(17,25,35,0.88),rgba(11,17,26,0.82)_48%,rgba(8,12,18,0.78))] shadow-[0_28px_90px_rgba(0,0,0,0.36)] ring-1 ring-white/7 backdrop-blur-xl";
+
 const glassPanelOverlay = (
   <>
     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.02)_24%,transparent_60%,rgba(0,0,0,0.18))]" />
     <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),transparent)]" />
+  </>
+);
+
+const lowerSectionPanelOverlay = (
+  <>
+    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(173,215,255,0.07),transparent_18%,transparent_70%,rgba(0,0,0,0.24))]" />
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent)]" />
+    <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-[linear-gradient(270deg,rgba(86,124,171,0.08),transparent)]" />
   </>
 );
 
@@ -159,48 +170,87 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative mx-auto -mt-2 grid w-full max-w-7xl gap-4 px-4 pb-12 sm:px-6 sm:pb-14 md:px-10 xl:mt-[-3.5rem] xl:grid-cols-[0.92fr_1.08fr] xl:gap-6 xl:pb-20">
-        <div className={`${glassPanelClass} sm:rounded-[1.75rem] p-5 sm:p-7`}>
-          {glassPanelOverlay}
-          <div className="relative">
-            <p className="mb-3 text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-xs sm:tracking-[0.28em]">About the lab</p>
-            <h2 className="text-xl font-semibold sm:text-2xl">Not a portfolio. Not exactly a blog.</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/72 sm:mt-4 sm:text-base sm:leading-7">
-              C138-B is a personal lab for building systems, logging experiments, storing notes, and publishing the occasional transmission. Some things here are finished. Some are unstable. That’s part of the point.
-            </p>
-            <Link
-              href="/about"
-              className="mt-5 inline-flex rounded-full border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.03))] px-4 py-2 text-sm text-white/80 ring-1 ring-white/8 backdrop-blur-md transition hover:border-white/30 hover:bg-white/8 hover:text-white sm:mt-6"
-            >
-              Read the lab briefing
-            </Link>
+      <section className="relative mx-auto -mt-2 w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-14 md:px-10 xl:mt-[-3.5rem] xl:pb-20">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/6 bg-[linear-gradient(180deg,rgba(8,11,16,0.64),rgba(5,7,10,0.18)_16%,rgba(5,7,10,0.64)_100%)] px-0 py-6 shadow-[0_35px_120px_rgba(0,0,0,0.3)] sm:py-8 xl:py-10">
+          <div className="pointer-events-none absolute inset-0">
+            <div className="ambient-haze ambient-haze-a absolute inset-x-[-12%] top-[-8rem] h-[24rem] opacity-80 sm:h-[28rem]" />
+            <div className="ambient-haze ambient-haze-b absolute inset-x-[-6%] bottom-[-7rem] h-[20rem] opacity-60 sm:h-[24rem]" />
+            <div className="ambient-dust absolute inset-x-0 top-0 h-full opacity-30" />
+            <div className="ambient-dust ambient-dust-delayed absolute inset-x-0 top-[-10%] h-[115%] opacity-20" />
+            <div className="ambient-grid absolute inset-x-[-6%] top-[8%] h-[92%] opacity-40" />
+            <div className="ambient-scanline absolute inset-x-[8%] top-[18%] h-[68%] opacity-40" />
+            <div className="absolute inset-x-[8%] top-[2.2rem] h-px bg-[linear-gradient(90deg,transparent,rgba(147,196,255,0.4),transparent)]" />
+            <div className="absolute inset-x-[6%] bottom-[3rem] h-[8.5rem] rounded-[100%] bg-[radial-gradient(circle,rgba(34,52,77,0.72)_0%,rgba(12,18,27,0.18)_54%,transparent_76%)] blur-2xl" />
+            <div className="absolute left-[7%] top-[16%] bottom-[12%] w-px bg-[linear-gradient(180deg,transparent,rgba(138,184,241,0.12),transparent)]" />
+            <div className="absolute right-[10%] top-[22%] bottom-[8%] w-px bg-[linear-gradient(180deg,transparent,rgba(255,120,120,0.08),transparent)]" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(2,4,7,0.52))]" />
           </div>
-        </div>
 
-        <div className={`${glassPanelClass} sm:rounded-[1.75rem] p-5 sm:p-7`}>
-          {glassPanelOverlay}
-          <div className="relative">
-            <div className="mb-4 flex items-center justify-between sm:mb-5">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-xs sm:tracking-[0.28em]">Latest from the lab</p>
-                <h2 className="mt-2 text-xl font-semibold sm:text-2xl">What’s live right now</h2>
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(4,6,9,0.06),transparent)]" />
+
+          <div className="relative grid gap-4 px-3 sm:px-4 md:px-5 xl:grid-cols-[0.92fr_1.08fr] xl:gap-6">
+            <div className={`${lowerSectionPanelClass} p-5 sm:p-7`}>
+              {lowerSectionPanelOverlay}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(56,83,118,0.12))]" />
+              <div className="relative">
+                <p className="mb-3 text-[10px] uppercase tracking-[0.24em] text-[#aac5e8]/55 sm:text-xs sm:tracking-[0.28em]">
+                  About the lab
+                </p>
+                <h2 className="text-xl font-semibold text-white sm:text-2xl">
+                  Not a portfolio. Not exactly a blog.
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-[#d8e6f7]/76 sm:mt-4 sm:text-base sm:leading-7">
+                  C138-B is a personal lab for building systems, logging experiments, storing notes, and publishing the occasional transmission. Some things here are finished. Some are unstable. That’s part of the point.
+                </p>
+                <Link
+                  href="/about"
+                  className="mt-5 inline-flex rounded-full border border-[#b8d6ff]/18 bg-[linear-gradient(180deg,rgba(162,208,255,0.14),rgba(255,255,255,0.03))] px-4 py-2 text-sm text-[#eef5ff]/86 ring-1 ring-white/8 backdrop-blur-md transition hover:border-[#d5e7ff]/28 hover:bg-[linear-gradient(180deg,rgba(177,218,255,0.18),rgba(255,255,255,0.05))] hover:text-white sm:mt-6"
+                >
+                  Read the lab briefing
+                </Link>
               </div>
             </div>
-            <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-              {latest.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={`${glassPanelClass} rounded-[1.35rem] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.2)] sm:p-5`}
-                >
-                  {glassPanelOverlay}
-                  <div className="relative">
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-white/40 sm:text-xs sm:tracking-[0.24em]">{item.label}</p>
-                    <h3 className="mt-2.5 text-base font-medium sm:mt-3 sm:text-lg">{item.title}</h3>
-                    <p className="mt-2.5 text-sm leading-6 text-white/65 sm:mt-3">{item.body}</p>
+
+            <div className={`${lowerSectionPanelClass} p-5 sm:p-7`}>
+              {lowerSectionPanelOverlay}
+              <div className="pointer-events-none absolute left-[4%] top-[18%] h-32 w-32 rounded-full bg-[#6aa2ff]/[0.08] blur-3xl" />
+              <div className="pointer-events-none absolute right-[6%] bottom-[14%] h-28 w-28 rounded-full bg-[#ff7070]/[0.06] blur-3xl" />
+              <div className="relative">
+                <div className="mb-4 flex items-center justify-between sm:mb-5">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#aac5e8]/55 sm:text-xs sm:tracking-[0.28em]">
+                      Latest from the lab
+                    </p>
+                    <h2 className="mt-2 text-xl font-semibold text-white sm:text-2xl">
+                      What’s live right now
+                    </h2>
                   </div>
-                </Link>
-              ))}
+                </div>
+                <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
+                  {latest.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="group relative overflow-hidden rounded-[1.35rem] border border-[#a8c7ec]/[0.14] bg-[linear-gradient(180deg,rgba(15,22,31,0.94),rgba(13,19,28,0.86)_52%,rgba(10,15,22,0.82))] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.24)] ring-1 ring-white/6 transition hover:border-[#c3ddff]/24 hover:bg-[linear-gradient(180deg,rgba(18,28,39,0.96),rgba(14,21,31,0.9)_52%,rgba(11,17,25,0.86))] sm:p-5"
+                    >
+                      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(165,211,255,0.08),transparent_20%,transparent_72%,rgba(0,0,0,0.2))]" />
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]" />
+                      <div className="pointer-events-none absolute -right-6 top-6 h-20 w-20 rounded-full bg-[#6fa8ff]/[0.08] blur-2xl transition group-hover:bg-[#7bb1ff]/[0.12]" />
+                      <div className="relative">
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-[#9cb7d9]/55 sm:text-xs sm:tracking-[0.24em]">
+                          {item.label}
+                        </p>
+                        <h3 className="mt-2.5 text-base font-medium text-[#f4f8ff] sm:mt-3 sm:text-lg">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-6 text-[#d6e3f5]/68 sm:mt-3">
+                          {item.body}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
