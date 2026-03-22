@@ -1,4 +1,20 @@
 import Link from "next/link";
+import AboutGallery from "@/app/components/AboutGallery";
+
+const galleryImages = [
+  "/gallery/shot-32.jpg",
+  "/gallery/shot-33.jpg",
+  "/gallery/shot-34a.jpg",
+  "/gallery/shot-34b.jpg",
+  "/gallery/shot-35.jpg",
+  "/gallery/shot-36a.jpg",
+  "/gallery/shot-36b.jpg",
+  "/gallery/shot-37a.jpg",
+  "/gallery/shot-37b.jpg",
+  "/gallery/shot-38.jpg",
+  "/gallery/shot-39.jpg",
+  "/gallery/shot-40.jpg",
+].map((src, index) => ({ src, alt: `Lab gallery image ${index + 1}` }));
 
 export default function AboutPage() {
   return (
@@ -6,7 +22,7 @@ export default function AboutPage() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(120,188,255,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(255,80,80,0.08),transparent_28%)]" />
       <div className="absolute inset-0 bg-black/60" />
 
-      <div className="relative mx-auto max-w-4xl">
+      <div className="relative mx-auto max-w-6xl">
         <div className="mb-8 flex items-center justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.28em] text-white/45">About</p>
@@ -24,6 +40,8 @@ export default function AboutPage() {
               C138-B is a digital laboratory — part project archive, part notebook, part signal feed. It exists to hold the things that get built, the things that almost worked, and the ideas that still deserve a place on the bench.
             </p>
           </section>
+
+          <AboutGallery images={galleryImages} />
 
           <section className="grid gap-6 md:grid-cols-2">
             <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-7">

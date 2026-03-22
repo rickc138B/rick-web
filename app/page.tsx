@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AboutGallery from "@/app/components/AboutGallery";
 
 const doors = [
   {
@@ -57,6 +58,28 @@ const latest = [
   },
 ];
 
+const homepageGalleryImages = [
+  "/gallery/shot-32.jpg",
+  "/gallery/shot-33.jpg",
+  "/gallery/shot-34a.jpg",
+  "/gallery/shot-34b.jpg",
+  "/gallery/shot-35.jpg",
+  "/gallery/shot-36a.jpg",
+  "/gallery/shot-36b.jpg",
+  "/gallery/shot-37a.jpg",
+  "/gallery/shot-37b.jpg",
+  "/gallery/shot-38.jpg",
+  "/gallery/shot-39.jpg",
+  "/gallery/shot-40.jpg",
+  "/gallery/lab-figure-slice.jpg",
+  "/gallery/lab-observation-wide.jpg",
+  "/gallery/lab-presence-panel.jpg",
+  "/gallery/lab-presence-panel-v2.jpg",
+  "/gallery/lab-presence-panel-v3.jpg",
+  "/gallery/lab-presence-panel-cutout.webp",
+  "/gallery/lab-presence-panel-cutout-b.webp",
+].map((src, index) => ({ src, alt: `Homepage gallery image ${index + 1}` }));
+
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-[#06080c] text-white">
@@ -93,9 +116,9 @@ export default function Home() {
                 href={door.href}
                 className="group overflow-hidden rounded-lg bg-[linear-gradient(180deg,rgba(18,22,29,0.84),rgba(9,12,18,0.88))] shadow-[0_16px_32px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_rgba(0,0,0,0.36),inset_0_1px_0_rgba(255,255,255,0.08)]"
               >
-                <div className="relative h-16 overflow-hidden md:h-20">
+                <div className="relative h-20 overflow-hidden md:h-20">
                   <div
-                    className="absolute inset-0 bg-cover bg-center opacity-55 transition duration-300 group-hover:scale-[1.03] group-hover:opacity-65"
+                    className="absolute inset-0 bg-cover bg-top opacity-55 transition duration-300 group-hover:scale-[1.03] group-hover:opacity-65"
                     style={{ backgroundImage: `url('${door.image}')` }}
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,5,8,0.22)_0%,rgba(3,5,8,0.78)_92%)]" />
@@ -207,7 +230,16 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-[linear-gradient(180deg,rgba(15,19,25,0.76),rgba(8,11,16,0.86))] p-5 shadow-[0_16px_34px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)] md:p-6">
+            <div className="bg-[linear-gradient(180deg,rgba(12,16,22,0.76),rgba(8,11,16,0.88))] p-5 shadow-[0_16px_34px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)] md:p-6 xl:col-span-2">
+              <AboutGallery
+                images={homepageGalleryImages}
+                kicker="Gallery"
+                title="Asset wall"
+                description="Reference shots, Martha variants, and lab-world frames gathered directly from the current asset pool."
+              />
+            </div>
+
+            <div className="bg-[linear-gradient(180deg,rgba(15,19,25,0.76),rgba(8,11,16,0.86))] p-5 shadow-[0_16px_34px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)] md:p-6 xl:col-span-2">
               <div className="mb-5 grid gap-4 md:grid-cols-[1.1fr_0.9fr] md:items-start">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.28em] text-white/44 md:text-xs">Latest from the lab</p>
