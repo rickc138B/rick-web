@@ -1,85 +1,39 @@
-"use client";
-import { useEffect, useMemo, useState } from "react";
-import { PinataSDK, PinListItem } from "pinata-web3";
-import MarkdownFromIPFS from "../components/MarkdownFromIPFS";
-import AddThoughtDialog from "../components/AddThoughtDialog";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { thoughtsFeed } from "@/lib/labContent";
 
-export default function Thoughts() {
-  const [files, setFiles] = useState<PinListItem[]>([]);
-  const [open, setOpen] = useState(false);
-  const isConnected = false;
-  const pinataJwt = process.env.NEXT_PUBLIC_PINATA_JWT;
-  const pinataGateway = process.env.NEXT_PUBLIC_GATEWAY_URL;
-
-  // Memoize the pinata object to avoid creating a new instance on every render
-  const pinata = useMemo(() => {
-    return new PinataSDK({
-      pinataJwt,
-      pinataGateway,
-    });
-  }, [pinataJwt, pinataGateway]); // Dependencies are the JWT and gateway URL
-
-  useEffect(() => {
-    async function getFiles() {
-      const files = await pinata.listFiles();
-      setFiles(files);
-    }
-
-    getFiles();
-  }, [pinata]);
-
-  // console.log(process.env.NEXT_PUBLIC_PINATA_JWT)
-
-  // uploadFile();
+export default function ThoughtsPage() {
   return (
-    <>
-      <div className="absolute bg-black h-full w-full top-0 opacity-80 z-5"></div>
-      <div
-        className="text-white z-50 relative p-4 md:p-24"
-        style={{ fontFamily: `sour_gummy, sans-serif` }}
-      >
-        <div className="max-w-4xl mx-auto ">
-          <h1 className="font-bold text-5xl mb-4">Thoughts</h1>
-          <div
-            className=" overflow-y-scroll scrollbar-hide"
-            style={{ height: "70vh" }}
-          >
-            {isConnected ? (
-              <AddThoughtDialog
-                pinata={pinata}
-                open={open}
-                setIsOpen={setOpen}
-                lastUid={files[0]?.metadata.keyvalues?.uid}
-              />
-            ) : null}
-            {files.length === 0
-              ? Array.from({ length: 2 }).map((_, index) => (
-                  <MarkdownSkeleton key={index} />
-                ))
-              : files.map((item) => (
-                  <MarkdownFromIPFS
-                    cid={item.ipfs_pin_hash}
-                    timestamp={item.date_pinned}
-                    uid={item.metadata.keyvalues?.uid}
-                    tag={item.metadata.keyvalues?.tag}
-                    key={item.id}
-                  />
-                ))}
+    <main className="relative min-h-screen bg-[#06080c] px-5 py-8 text-white md:px-8 md:py-10 xl:px-10">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(120,188,255,0.08),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(255,80,80,0.05),transparent_24%)]" />
+      <div className="absolute inset-0 bg-black/76" />
+
+      <div className="relative mx-auto max-w-4xl">
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.28em] text-white/42 md:text-xs">Thoughts</p>
+            <h1 className="mt-2 text-4xl font-semibold md:text-6xl">Raw transmissions from the lab.</h1>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/68 md:text-base">
+              Short-form fragments, observations, and systems thoughts — less formal than lab notes, but still worth keeping on the record.
+            </p>
           </div>
+          <Link href="/" className="inline-flex items-center gap-2 rounded-md bg-white/5 px-4 py-2 text-sm text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:bg-white/10 hover:text-white">
+            <ArrowLeft className="h-4 w-4" /> Back to lab
+          </Link>
+        </div>
+
+        <div className="space-y-5">
+          {thoughtsFeed.map((entry) => (
+            <article key={entry.title} className="bg-[linear-gradient(180deg,rgba(15,19,25,0.78),rgba(8,11,16,0.88))] p-6 shadow-[0_16px_36px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <div className="mb-3 inline-flex rounded-full bg-white/6 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-white/46 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                {entry.tag}
+              </div>
+              <h2 className="text-2xl font-semibold">{entry.title}</h2>
+              <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">{entry.body}</p>
+            </article>
+          ))}
         </div>
       </div>
-    </>
+    </main>
   );
 }
-
-const MarkdownSkeleton = () => (
-  <div className="my-10 animate-pulse">
-    <div className="bg-gray-300 h-6 w-3/4 mb-4 rounded-md"></div>
-    <div className="bg-gray-300 h-6 w-2/3 rounded-md"></div>
-    <hr className="w-full border-gray-300 border-1 mt-4 mb-2" />
-    <div className="flex justify-between text-lg">
-      <div className="bg-gray-300 h-4 w-32 rounded-md"></div>
-      <div className="bg-gray-300 h-4 w-16 rounded-md"></div>
-    </div>
-  </div>
-);

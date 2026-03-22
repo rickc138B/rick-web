@@ -30,27 +30,27 @@ const doors = [
 const latest = [
   {
     label: "Latest Work",
-    title: "Workbench is being rebuilt",
+    title: "SK Autoresearch",
     body:
-      "Project cards and case studies will live here once the lab layout is stable.",
+      "A content-intelligence and creative-brief automation system that turns competitor posts into strategy, briefs, and delivery through n8n.",
     href: "/work",
     image: "/C138-B LAB3.png",
-    imageLabel: "Workbench",
+    imageLabel: "Automation",
   },
   {
     label: "Latest Note",
-    title: "Lab notes are coming online",
+    title: "Autoresearch wants to become a learning system",
     body:
-      "This section will hold breakdowns, experiments, and postmortems — more structure than thoughts, less polish than portfolio.",
+      "Generation and evaluation already work. The unresolved question is how to close the loop so measured performance can actually mutate future prompts.",
     href: "/lab-notes",
     image: "/C138-B LAB2.png",
-    imageLabel: "Logbook",
+    imageLabel: "Learning loop",
   },
   {
     label: "Latest Thought",
-    title: "Signals are already archived",
+    title: "A lab site should feel inhabited",
     body:
-      "The thoughts page is the most alive part of the site right now — the closest thing to live transmissions from the lab.",
+      "The interface gets more believable once it behaves like a place instead of a portfolio shell. The world has to feel occupied before the content feels alive.",
     href: "/thoughts",
     image: "/C138-B LAB.png",
     imageLabel: "Transmission",
@@ -182,14 +182,22 @@ export default function Home() {
                 </div>
 
                 <div className="grid gap-4 md:grid-rows-[1fr_auto]">
-                  <div className="relative overflow-hidden bg-[linear-gradient(180deg,rgba(15,19,25,0.74),rgba(8,11,16,0.82))] shadow-[0_18px_34px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.04)]">
-                    <div
-                      className="absolute inset-0 bg-cover bg-center opacity-78"
-                      style={{ backgroundImage: "url('/martha-variants/lab-presence-panel.jpg')" }}
-                    />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,5,8,0.15)_0%,rgba(3,5,8,0.72)_100%)]" />
+                  <div className="relative overflow-hidden bg-[linear-gradient(180deg,rgba(15,19,25,0.74),rgba(8,11,16,0.82))] shadow-[0_18px_34px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.04)] min-h-[260px]">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(120,188,255,0.12),transparent_30%),linear-gradient(180deg,rgba(3,5,8,0.08)_0%,rgba(3,5,8,0.52)_100%)]" />
                     <div className="absolute left-3 top-3 rounded-full bg-black/35 px-2 py-1 text-[10px] uppercase tracking-[0.24em] text-white/52 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                       Lab presence
+                    </div>
+                    <div className="absolute inset-y-0 left-[10%] right-0 flex items-end justify-end pr-2 md:pr-3">
+                      <img
+                        src="/martha-variants/lab-presence-panel-cutout-b.webp"
+                        alt="Martha background presence"
+                        className="pointer-events-none absolute bottom-0 -left-[8%] h-[72%] w-auto -scale-x-100 object-contain opacity-45 blur-[0.2px] drop-shadow-[0_10px_20px_rgba(0,0,0,0.32)] md:-left-[10%] md:h-[78%]"
+                      />
+                      <img
+                        src="/martha-variants/lab-presence-panel-cutout.webp"
+                        alt="Martha lab presence"
+                        className="relative max-h-full w-auto object-contain object-right drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)]"
+                      />
                     </div>
                   </div>
                   <div className="hidden bg-[linear-gradient(180deg,rgba(15,19,25,0.62),rgba(8,10,14,0.80))] p-3 text-[11px] leading-5 text-white/58 shadow-[0_14px_28px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.04)] md:block">
