@@ -6,24 +6,24 @@ const doors = [
     href: "/work",
     description:
       "Built things worth keeping on the bench — selected projects, systems, and experiments that survived contact with reality.",
-    image: "/C138-B LAB3.png",
-    imageLabel: "Workbench",
+    image: "/martha-variants/lab-figure-slice.jpg",
+    imageLabel: "Toolchain",
   },
   {
     title: "Lab Notes",
     href: "/lab-notes",
     description:
       "Process logs, breakdowns, failed experiments, architecture notes, and what the lab learned the hard way.",
-    image: "/C138-B LAB2.png",
-    imageLabel: "Field log",
+    image: "/martha-variants/lab-presence-panel-v3.jpg",
+    imageLabel: "Bench log",
   },
   {
     title: "Thoughts",
     href: "/thoughts",
     description:
       "Raw transmissions: fragments, observations, ideas, and signals that are still hot from the machine.",
-    image: "/C138-B LAB.png",
-    imageLabel: "Signal feed",
+    image: "/martha-variants/lab-observation-wide.jpg",
+    imageLabel: "Quiet signal",
   },
 ];
 
@@ -34,8 +34,8 @@ const latest = [
     body:
       "A content-intelligence and creative-brief automation system that turns competitor posts into strategy, briefs, and delivery through n8n.",
     href: "/work",
-    image: "/C138-B LAB3.png",
-    imageLabel: "Automation",
+    image: "/martha-variants/lab-figure-slice.jpg",
+    imageLabel: "Toolchain",
   },
   {
     label: "Latest Note",
@@ -43,8 +43,8 @@ const latest = [
     body:
       "Generation and evaluation already work. The unresolved question is how to close the loop so measured performance can actually mutate future prompts.",
     href: "/lab-notes",
-    image: "/C138-B LAB2.png",
-    imageLabel: "Learning loop",
+    image: "/martha-variants/lab-presence-panel-v3.jpg",
+    imageLabel: "Bench log",
   },
   {
     label: "Latest Thought",
@@ -52,8 +52,8 @@ const latest = [
     body:
       "The interface gets more believable once it behaves like a place instead of a portfolio shell. The world has to feel occupied before the content feels alive.",
     href: "/thoughts",
-    image: "/C138-B LAB.png",
-    imageLabel: "Transmission",
+    image: "/martha-variants/lab-observation-wide.jpg",
+    imageLabel: "Quiet signal",
   },
 ];
 
