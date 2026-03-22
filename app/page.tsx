@@ -228,61 +228,42 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="grid gap-4 xl:grid-cols-12 xl:items-stretch">
-                {latest.map((item, index) => {
-                  const featured = index === 0;
-
-                  return (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className={[
-                        "group overflow-hidden bg-[linear-gradient(180deg,rgba(17,22,30,0.78),rgba(8,11,16,0.88))] shadow-[0_16px_32px_rgba(0,0,0,0.26),inset_0_1px_0_rgba(255,255,255,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.06)]",
-                        featured
-                          ? "xl:col-span-7 xl:grid xl:min-h-[26rem] xl:grid-rows-[minmax(15rem,17rem)_1fr]"
-                          : "xl:col-span-5 xl:flex xl:min-h-[12.5rem] xl:flex-col",
-                      ].join(" ")}
-                    >
+              <div className="grid gap-3 md:gap-4">
+                {latest.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group grid overflow-hidden border border-white/[0.04] bg-[linear-gradient(180deg,rgba(17,22,30,0.66),rgba(8,11,16,0.82))] shadow-[0_16px_32px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.04)] transition hover:border-white/[0.08] hover:bg-[linear-gradient(180deg,rgba(18,24,32,0.72),rgba(9,12,18,0.88))] hover:shadow-[0_18px_36px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.05)] md:grid-cols-[13rem_minmax(0,1fr)]"
+                  >
+                    <div className="relative h-28 overflow-hidden md:h-full md:min-h-[11rem]">
                       <div
-                        className={[
-                          "relative overflow-hidden",
-                          featured ? "h-40 md:h-52 xl:h-auto" : "h-20 md:h-24 xl:h-28",
-                        ].join(" ")}
-                      >
-                        <div
-                          className="absolute inset-0 bg-cover bg-center opacity-52 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-62"
-                          style={{ backgroundImage: `url('${item.image}')` }}
-                        />
-                        <div
-                          className={[
-                            "absolute inset-0",
-                            featured
-                              ? "bg-[linear-gradient(180deg,rgba(3,5,8,0.14)_0%,rgba(3,5,8,0.58)_58%,rgba(3,5,8,0.86)_100%)]"
-                              : "bg-[linear-gradient(180deg,rgba(3,5,8,0.18)_0%,rgba(3,5,8,0.78)_100%)]",
-                          ].join(" ")}
-                        />
-                        <div className="absolute left-3 top-3 rounded-full bg-black/35 px-2 py-0.5 text-[10px] uppercase tracking-[0.24em] text-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                          {item.imageLabel}
-                        </div>
+                        className="absolute inset-0 bg-cover bg-center opacity-50 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-60"
+                        style={{ backgroundImage: `url('${item.image}')` }}
+                      />
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,5,8,0.22)_0%,rgba(3,5,8,0.74)_100%)] md:bg-[linear-gradient(90deg,rgba(3,5,8,0.18)_0%,rgba(3,5,8,0.58)_62%,rgba(3,5,8,0.82)_100%)]" />
+                      <div className="absolute left-3 top-3 rounded-full bg-black/35 px-2 py-0.5 text-[10px] uppercase tracking-[0.24em] text-white/52 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                        {item.imageLabel}
                       </div>
-                      <div className={featured ? "flex flex-1 flex-col justify-end p-5 md:p-6" : "flex flex-1 flex-col justify-between p-4 md:p-5"}>
-                        <div>
-                          <p className="text-[10px] uppercase tracking-[0.24em] text-white/38">{item.label}</p>
-                          <h3 className={featured ? "mt-3 max-w-xl text-[1.75rem] font-medium leading-[1.05] md:text-[2rem]" : "mt-3 text-lg font-medium md:text-[1.35rem]"}>
-                            {item.title}
-                          </h3>
-                          <p className={featured ? "mt-4 max-w-2xl text-sm leading-7 text-white/66 md:text-base" : "mt-3 max-w-xl text-sm leading-6 text-white/64"}>
-                            {item.body}
-                          </p>
-                        </div>
-                        <div className="mt-5 inline-flex items-center gap-2 text-sm text-white/46 transition group-hover:text-red-300">
-                          <span>Open section</span>
-                          <span aria-hidden="true">↗</span>
-                        </div>
+                    </div>
+
+                    <div className="flex min-w-0 flex-col justify-between gap-5 p-4 md:p-5">
+                      <div className="max-w-3xl">
+                        <p className="text-[10px] uppercase tracking-[0.24em] text-white/36">{item.label}</p>
+                        <h3 className="mt-2 text-xl font-medium leading-tight text-white/92 md:text-[1.45rem]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-3 text-sm leading-7 text-white/64 md:text-[15px]">
+                          {item.body}
+                        </p>
                       </div>
-                    </Link>
-                  );
-                })}
+
+                      <div className="inline-flex items-center gap-2 text-sm text-white/44 transition group-hover:text-red-300">
+                        <span>Open section</span>
+                        <span aria-hidden="true">↗</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
