@@ -237,6 +237,7 @@ export default function Home() {
                         {item.imageLabel}
                       </div>
                     </div>
+<<<<<<< HEAD
                     <div className="p-4">
                       <p className="text-[10px] uppercase tracking-[0.24em] text-white/38">{item.label}</p>
                       <h3 className="mt-3 text-lg font-medium">{item.title}</h3>
@@ -244,6 +245,51 @@ export default function Home() {
                     </div>
                   </Link>
                 ))}
+=======
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
+                  {latest.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="group relative overflow-hidden rounded-[1.35rem] bg-[linear-gradient(180deg,rgba(15,22,31,0.94),rgba(13,19,28,0.86)_52%,rgba(10,15,22,0.82))] p-4 shadow-[0_20px_56px_rgba(0,0,0,0.26),inset_0_1px_0_rgba(183,216,255,0.05)] transition hover:bg-[linear-gradient(180deg,rgba(18,28,39,0.96),rgba(14,21,31,0.9)_52%,rgba(11,17,25,0.86))] hover:shadow-[0_24px_64px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(195,221,255,0.1)] sm:p-5"
+                    >
+                      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(165,211,255,0.08),transparent_20%,transparent_72%,rgba(0,0,0,0.2))]" />
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),transparent)]" />
+                      <div className="pointer-events-none absolute -right-6 top-6 h-20 w-20 rounded-full bg-[#6fa8ff]/[0.08] blur-2xl transition group-hover:bg-[#7bb1ff]/[0.12]" />
+                      <div className="relative overflow-hidden rounded-[1rem] border border-white/6 bg-[linear-gradient(180deg,rgba(10,16,24,0.9),rgba(8,12,18,0.78))] shadow-[0_18px_42px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(196,222,255,0.05)]">
+                        <div className="relative aspect-[16/8]">
+                          <div
+                            className="absolute inset-0 bg-cover opacity-[0.5] saturate-[0.82] transition duration-300 group-hover:scale-[1.03] group-hover:opacity-[0.6]"
+                            style={{
+                              backgroundImage: `url('${item.thumbnail.src}')`,
+                              backgroundPosition: item.thumbnail.position,
+                            }}
+                          />
+                          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,17,0.08),rgba(7,11,17,0.32)_46%,rgba(7,11,17,0.92))]" />
+                          <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),transparent)]" />
+                          <div className="absolute left-3 top-3 rounded-full border border-white/8 bg-[rgba(8,12,18,0.6)] px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-white/48 backdrop-blur-md">
+                            {item.thumbnail.caption}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="relative mt-3.5">
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-[#9cb7d9]/55 sm:text-xs sm:tracking-[0.24em]">
+                          {item.label}
+                        </p>
+                        <h3 className="mt-2.5 text-base font-medium text-[#f4f8ff] sm:mt-3 sm:text-lg">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-6 text-[#d6e3f5]/68 sm:mt-3">
+                          {item.body}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+>>>>>>> f8ef3a4 (Add subtle homepage card thumbnails)
               </div>
             </div>
           </div>
